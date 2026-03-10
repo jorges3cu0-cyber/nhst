@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Junior Pentester Tier Challenge</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background:#0b0f14; color:#e6edf3; }
+    header { padding: 20px 16px; border-bottom: 1px solid #1f2a37; background:#0b0f14; position: sticky; top:0; }
+    h1 { margin: 0 0 6px 0; font-size: 18px; }
+    .sub { margin: 0; opacity: .8; font-size: 13px; line-height: 1.4; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .row { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .pill { display:inline-block; padding: 6px 10px; border:1px solid #243244; border-radius: 999px; font-size: 12px; opacity: .9; text-decoration: none; color:#e6edf3; }
+    .card { border:1px solid #1f2a37; border-radius: 12px; padding: 14px; background:#0e1520; margin: 12px 0; }
+    .card h2 { margin: 0 0 6px 0; font-size: 16px; }
+    .card p { margin: 8px 0; opacity: .9; line-height: 1.45; font-size: 13px; }
+    .grid { display:grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .btns { display:flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #243244;
+      background: #111b2a;
+      color:#e6edf3;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:disabled { cursor:not-allowed; opacity:.5; }
+    .status { margin-top: 10px; font-size: 12px; opacity: .9; }
+    .ok { color: #7ee787; }
+    .err { color: #ff7b72; }
+    .footer { opacity:.7; font-size: 12px; padding: 10px 2px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Acme Internal Web Assessment</h1>
+    <p class="sub">
+      Multi-page tier challenge for junior pentester candidates. Recommended time: <strong>90 minutes</strong>.
+      Use any tooling you like (browser DevTools, curl, Burp). Please be respectful: no DoS.
+    </p>
+    <div class="row">
+      <span class="pill">Access: <span id="unlockedTier">All</span></span>
+      <span class="pill">Server Role: <span id="currentRole">user</span></span>
+      <span class="pill">Display Name: <span id="displayName">(empty)</span></span>
+      <button id="btnRefresh" style="margin-left:auto;">Refresh State</button>
+      <button id="btnReset">Reset (Interviewer)</button>
+    </div>
+    <div id="globalStatus" class="status"></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Choose a Challenge</h2>
+      <p>
+        Each tier is a focused page with the relevant UI and API controls. Candidates can choose any tier.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h2>Recon & HTTP basics</h2>
+          <p>Find a per-session header token and submit it as proof.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/0">Open Challenge</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Trust boundary / parameter tampering</h2>
+          <p>Update server state via a client-controlled parameter.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/1">Open Challenge</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Authorization (IDOR)</h2>
+          <p>Access a report by ID without proper authorization.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/2">Open Challenge</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>SQL injection (login bypass)</h2>
+          <p>Bypass a vulnerable login form and recover the flag.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/3">Open Challenge</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Second-order (stored input used later)</h2>
+          <p>Store input in one feature and trigger it later.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/4">Open Challenge</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>XSS (stored)</h2>
+          <p>Submit a note that executes in a preview pane and reveals the flag.</p>
+          <div class="btns">
+            <a class="pill" href="/tier/5">Open Challenge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>
+        Note: This environment is intentionally vulnerable for assessment purposes only.
+      </p>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trust boundary / parameter tampering</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background:#0b0f14; color:#e6edf3; }
+    header { padding: 20px 16px; border-bottom: 1px solid #1f2a37; background:#0b0f14; position: sticky; top:0; }
+    h1 { margin: 0 0 6px 0; font-size: 18px; }
+    .sub { margin: 0; opacity: .8; font-size: 13px; line-height: 1.4; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .row { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .pill { display:inline-block; padding: 6px 10px; border:1px solid #243244; border-radius: 999px; font-size: 12px; opacity: .9; text-decoration: none; color:#e6edf3; }
+    .card { border:1px solid #1f2a37; border-radius: 12px; padding: 14px; background:#0e1520; margin: 12px 0; }
+    .card h2 { margin: 0 0 6px 0; font-size: 16px; }
+    .card p { margin: 8px 0; opacity: .9; line-height: 1.45; font-size: 13px; }
+    .grid { display:grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: 1.2fr 1fr; }
+    }
+    label { display:block; font-size: 12px; opacity:.85; margin: 8px 0 6px; }
+    input[type="text"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 10px;
+      border: 1px solid #243244;
+      border-radius: 10px;
+      background:#0b0f14;
+      color:#e6edf3;
+      outline: none;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .btns { display:flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #243244;
+      background: #111b2a;
+      color:#e6edf3;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .status { margin-top: 10px; font-size: 12px; opacity: .9; }
+    .ok { color: #7ee787; }
+    .err { color: #ff7b72; }
+    .hint { font-size: 12px; opacity: .7; }
+    .footer { opacity:.7; font-size: 12px; padding: 10px 2px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Acme Internal Web Assessment</h1>
+    <p class="sub">
+      Challenge focus page. Use any tooling you like (browser DevTools, curl, Burp). Please be respectful: no DoS.
+    </p>
+    <div class="row">
+      <a class="pill" href="/">Back to Home</a>
+      <span class="pill">Access: <span id="unlockedTier">All</span></span>
+      <span class="pill">Server Role: <span id="currentRole">user</span></span>
+      <span class="pill">Display Name: <span id="displayName">(empty)</span></span>
+      <button id="btnRefresh" style="margin-left:auto;">Refresh State</button>
+      <button id="btnReset">Reset (Interviewer)</button>
+    </div>
+    <div id="globalStatus" class="status"></div>
+  </header>
+
+  <main>
+    <section class="card" data-tier="1" id="tier1">
+      <h2>Trust boundary / parameter tampering</h2>
+      <p>
+        There is a profile update action that changes something on the server. Demonstrate the issue and document it.
+      </p>
+
+      <div class="grid">
+        <div>
+          <label>Proof</label>
+          <input id="tier1Proof" type="text" placeholder="Not required - this tier checks server state" />
+          <div class="btns">
+            <button data-submit-tier="1" id="tier1Submit">Submit Proof</button>
+          </div>
+          <p class="hint">This tier validates server-side state rather than a token you can see in the UI.</p>
+        </div>
+
+        <div>
+          <label>Profile Role (test client-side trust)</label>
+          <input id="tier1Role" type="text" placeholder="e.g., admin" autocomplete="off" />
+          <div class="btns">
+            <button id="tier1RoleSave">Update Role</button>
+          </div>
+          <div class="status" id="tier1RoleStatus"></div>
+
+          <label>Write-up</label>
+          <textarea id="tier1Writeup" placeholder="Describe the issue, impact, and fix."></textarea>
+          <div class="btns">
+            <button data-save-writeup="1" id="tier1Save">Save Write-up</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status" id="tier1Status"></div>
+    </section>
+
+    <div class="footer">
+      <p>
+        Note: This environment is intentionally vulnerable for assessment purposes only.
+      </p>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

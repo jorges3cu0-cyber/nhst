@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: junior-pentest-ctf
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - FLASK_ENV=production
+      - SQLITE_DB_PATH=/app/data/app.db
+      - SECRET_KEY=dev-secret-change-me
+    restart: unless-stopped
